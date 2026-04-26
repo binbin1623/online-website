@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <meta name="description" content="PixelToyBox — 像素玩具工坊：复古游戏情怀 × 创意玩具，玩转像素世界。内含互动小游戏、玩具评测视频及海量收藏">
+    <title>PixelToyBox | 像素玩具工坊 · 游戏收藏家乐园</title>
+    <!-- 像素字体 -->
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            image-rendering: crisp-edges;
+            image-rendering: pixelated;
+        }
+        body {
+            background: #0d1f0a;
+            background-image: repeating-linear-gradient(0deg, #2a4720 1px, #1a2c12 2px, #10200c 4px);
+            font-family: 'Press Start 2P', 'VT323', monospace;
+            color: #ebf5db;
+            padding: 20px;
+        }
+        .pixel-container {
+            max-width: 1360px;
+            margin: 0 auto;
+            background: #0f170b;
+            border: 6px solid #7fa056;
+            box-shadow: 12px 12px 0 #2a3b1a;
+            padding: 28px 28px 36px;
+        }
+
+        /* 像素按钮/导航 */
+        .pixel-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            border-bottom: 4px dotted #7c9c55;
+            padding-bottom: 18px;
+            margin-bottom: 28px;
+        }
+        .logo h1 {
+            font-size: 1.8rem;
+            text-shadow: 4px 4px 0 #7c4f2c;
+            background: #2a281c;
+            display: inline-block;
+            padding: 6px 16px;
+            border: 3px solid #edb45a;
+            letter-spacing: 2px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            flex-wrap: wrap;
+            list-style: none;
+        }
+        .nav-links a {
+            color: #efd28e;
+            text-decoration: none;
+            font-size: 0.8rem;
+            transition: 0.1s;
+            padding: 6px 10px;
+        }
+        .nav-links a:hover {
+            background: #6f5436;
+            color: #ffffb0;
+            box-shadow: 3px 3px 0 #2c2919;
+        }
+        /* 英雄区 */
+        .hero {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin: 35px 0 40px;
+            background: #182011;
+            border: 3px solid #b59754;
+            padding: 24px;
+        }
+        .hero-text {
+            flex: 1;
+        }
+        .hero-text .badge {
+            background: #664e2d;
+            display: inline-block;
+            padding: 5px 12px;
+            font-size: 0.7rem;
+            color: #ffea9e;
+        }
+        .hero-text h2 {
+            font-size: 2.2rem;
+            margin: 16px 0 12px;
+            line-height: 1.3;
+        }
+        .hero-text p {
+            font-family: 'VT323', monospace;
+            font-size: 1.2rem;
+            color: #cfdeb4;
+            max-width: 500px;
+        }
+        .btn-pixel {
+            display: inline-block;
+            background: #aa7c3e;
+            border: none;
+            font-family: 'Press Start 2P', monospace;
+            padding: 12px 24px;
+            color: #1f2a0c;
+            font-weight: bold;
+            border-bottom: 5px solid #5b3a1a;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: 0.05s linear;
+            text-decoration: none;
+        }
+        .btn-pixel:active { transform: translateY(2px); border-bottom-width: 2px; }
+        .hero-stats {
+            display: flex;
+            gap: 28px;
+            margin-top: 30px;
+        }
+        .stat span:first-child { font-size: 1.6rem; color: #f9cf7c; }
+        /* 游戏+视频双栏 */
+        .game-video-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin: 40px 0 48px;
+        }
+        .game-area, .video-area {
+            flex: 1;
+            background: #121d0c;
+            border: 4px solid #7c9c5e;
+            padding: 18px;
+        }
+        .section-title {
+            font-size: 0.9rem;
+            border-left: 18px solid #f5bc70;
+            padding-left: 10px;
+            margin-bottom: 18px;
+        }
+        canvas {
+            width: 100%;
+            background: #172512;
+            border: 3px solid #96b571;
+            cursor: pointer;
+        }
+        .game-controls {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 12px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .score-board {
+            background: #000000aa;
+            padding: 6px 12px;
+            font-family: monospace;
+            font-size: 0.8rem;
+        }
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56%;
+            margin-top: 12px;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 3px solid #dba456;
+        }
+        /* 特色卖点像素卡片 */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 24px;
+            margin: 48px 0;
+        }
+        .feat-card {
+            background: #1f2a15;
+            border: 2px solid #bfa15b;
+            text-align: center;
+            padding: 24px 12px;
+            transition: 0.1s;
+        }
+        .feat-card i { font-size: 2.8rem; display: block; margin-bottom: 12px; color: #f7c56e; }
+        .feat-card h3 { font-size: 1rem; margin-bottom: 8px; }
+        /* 玩具产品网格 */
+        .toys-showcase {
+            margin: 50px 0;
+        }
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 28px;
+            margin-top: 28px;
+        }
+        .product-card {
+            background: #211f12;
+            border: 3px solid #efbc6e;
+            padding: 18px 12px 20px;
+            text-align: center;
+        }
+        .product-icon {
+            font-size: 3.5rem;
+            filter: drop-shadow(3px 3px 0 #6f4f28);
+        }
+        .product-title {
+            font-size: 0.85rem;
+            margin: 12px 0 6px;
+        }
+        .price {
+            color: #facc6f;
+            font-size: 1rem;
+            margin: 12px 0;
+        }
+        .btn-buy {
+            background: #846b3c;
+            border: none;
+            font-family: 'Press Start 2P', monospace;
+            padding: 8px 16px;
+            font-size: 0.6rem;
+            cursor: pointer;
+        }
+        /* 品牌故事 */
+        .story-block {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 38px;
+            background: #131f0d;
+            border: 4px solid #8bb26b;
+            margin: 45px 0;
+            padding: 28px;
+        }
+        .story-text { flex: 1; }
+        .story-text h3 { font-size: 1.4rem; margin-bottom: 12px; }
+        .story-pixel-img {
+            flex: 1;
+            background: #5b6e3f;
+            text-align: center;
+            padding: 28px 12px;
+            font-size: 5rem;
+            border: 3px dashed #fbd26a;
+        }
+        /* 评价区 */
+        .testimonials {
+            margin: 45px 0;
+        }
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 28px;
+        }
+        .test-card {
+            background: #1a2613;
+            padding: 20px;
+            border-left: 12px solid #e6b45a;
+        }
+        /* 订阅 */
+        .cta-pixel {
+            background: #202d15;
+            text-align: center;
+            padding: 40px 24px;
+            margin: 40px 0;
+            border: 3px solid #d49c42;
+        }
+        .subscribe-form {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+        .subscribe-form input {
+            background: #2f3522;
+            border: 2px solid #ba8b39;
+            padding: 10px 18px;
+            font-family: monospace;
+            color: #fff1b5;
+            width: 260px;
+        }
+        footer {
+            margin-top: 40px;
+            text-align: center;
+            font-size: 0.7rem;
+            border-top: 3px double #979f6e;
+            padding-top: 28px;
+        }
+        @media (max-width: 760px) {
+            .pixel-container { padding: 16px; }
+            .logo h1 { font-size: 1.2rem; }
+            .nav-links a { font-size: 0.6rem; }
+        }
+        .pixel-float-area {
+            position: relative;
+            height: 50px;
+            margin: 12px 0;
+            overflow: hidden;
+        }
+        .float-item {
+            position: absolute;
+            font-size: 1.6rem;
+            animation: floatUp 5s infinite linear;
+            pointer-events: none;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(0px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-100px) rotate(15deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+<div class="pixel-container">
+    <!-- 导航栏 -->
+    <div class="pixel-nav">
+        <div class="logo"><h1>🧸 PIXEL TOY BOX</h1></div>
+        <ul class="nav-links">
+            <li><a href="#home">首页</a></li>
+            <li><a href="#toys">收藏玩具</a></li>
+            <li><a href="#story">故事</a></li>
+            <li><a href="#reviews">玩家说</a></li>
+            <li><a href="#subscribe">订阅</a></li>
+        </ul>
+    </div>
+
+    <!-- 英雄区 -->
+    <section id="home">
+        <div class="hero">
+            <div class="hero-text">
+                <div class="badge">✨ 新世代 · 像素游乐场 ✨</div>
+                <h2>玩具·游戏·复古幻想</h2>
+                <p>从经典接物小游戏到限量像素玩具，唤醒你内心的小孩。Play, Collect, Create.</p>
+                <a href="#toys" class="btn-pixel">🎮 探索玩具库 🎮</a>
+                <div class="hero-stats">
+                    <div class="stat"><span>120+</span><br>原创玩具</div>
+                    <div class="stat"><span>⭐4.9</span><br>玩家评分</div>
+                    <div class="stat"><span>🎲 8bit</span><br>怀旧基因</div>
+                </div>
+            </div>
+            <div class="hero-text" style="text-align:right; align-self:center;">
+                <div style="font-size:5rem;">👾🐉🎮</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 游戏+视频核心区 保留动态游戏和视频-->
+    <div class="game-video-row">
+        <div class="game-area">
+            <div class="section-title">🎲 像素捕手 · 在线街机 🎲</div>
+            <canvas id="gameCanvas" width="600" height="360" style="width:100%; height:auto; max-width:600px; aspect-ratio:600/360"></canvas>
+            <div class="game-controls">
+                <div class="score-board">⭐ 得分: <span id="scoreValue">0</span> &nbsp;| 💔 漏失: <span id="missValue">0</span></div>
+                <button class="btn-pixel" id="resetGameBtn" style="padding:6px 14px;">🔄 重来</button>
+            </div>
+            <div class="score-board" style="margin-top:8px;">← → 移动接物板 | 接住像素玩具+10分 | 漏掉5次结束</div>
+        </div>
+        <div class="video-area">
+            <div class="section-title">📺 玩具评测 · 实况游玩</div>
+            <div class="video-wrapper">
+                <!-- 官方可嵌入玩具视频例子: 乐高创意百变系列 -->
+                <iframe src="https://www.youtube.com/embed/BPmoLxQySb4?si=kLLiYIwnOIpW4uPZ" title="玩具游玩视频" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <p class="score-board" style="margin-top:8px;">🎬 热门拼装玩具 & 盲盒开箱，一起感受像素欢乐！</p>
+        </div>
+    </div>
+
+    <!-- 动态漂浮装饰 -->
+    <div class="pixel-float-area" id="floatArea"></div>
+
+    <!-- 四大特色 像素工艺 -->
+    <div class="features-grid">
+        <div class="feat-card"><i>🎨</i><h3>8-bit 设计美学</h3><span style="font-size:0.7rem;">怀旧像素画风，致敬经典</span></div>
+        <div class="feat-card"><i>🕹️</i><h3>内置互动小游戏</h3><span>玩游戏赢积分兑好礼</span></div>
+        <div class="feat-card"><i>📦</i><h3>限定玩具盲盒</h3><span>每月新款，隐藏概率</span></div>
+        <div class="feat-card"><i>🔊</i><h3>红白机音效联动</h3><span>打开声音，一秒穿越80年代</span></div>
+    </div>
+
+    <!-- 玩具展示区 扩大产品系列 -->
+    <section id="toys" class="toys-showcase">
+        <div class="section-title" style="font-size:1rem;">✨ 像素玩具档案馆 · 热卖系列 ✨</div>
+        <div class="product-grid">
+            <div class="product-card"><div class="product-icon">🐉</div><div class="product-title">像素飞龙机甲</div><div class="price">¥189</div><button class="btn-buy" data-name="像素飞龙">🎮 收集</button></div>
+            <div class="product-card"><div class="product-icon">🎲</div><div class="product-title">复古游戏机挂件</div><div class="price">¥59</div><button class="btn-buy" data-name="复古游戏机">🎮 收集</button></div>
+            <div class="product-card"><div class="product-icon">🧩</div><div class="product-title">8-bit 世界拼图</div><div class="price">¥129</div><button class="btn-buy" data-name="8bit拼图">🎮 收集</button></div>
+            <div class="product-card"><div class="product-icon">🚀</div><div class="product-title">像素航天积木</div><div class="price">¥239</div><button class="btn-buy" data-name="航天积木">🎮 收集</button></div>
+            <div class="product-card"><div class="product-icon">🐱</div><div class="product-title">喵喵像素公仔</div><div class="price">¥99</div><button class="btn-buy" data-name="喵喵公仔">🎮 收集</button></div>
+            <div class="product-card"><div class="product-icon">⚡</div><div class="product-title">雷电掌机玩具</div><div class="price">¥349</div><button class="btn-buy" data-name="雷电掌机">🎮 收藏</button></div>
+        </div>
+    </section>
+
+    <!-- 品牌故事区 扩展-->
+    <section id="story" class="story-block">
+        <div class="story-text">
+            <h3>📟 像素玩具工坊 · 创于热爱</h3>
+            <p>PixelToyBox 始于两位游戏原画师的少年梦——让玩具重新拥有「8-bit灵魂」。每一件产品都注入像素艺术、可玩性和怀旧交互。我们与独立像素艺术家合作，打造实体+数字混合理念的潮玩。</p>
+            <p>品牌使命：唤醒沉睡的童趣，用像素连接物理与虚拟世界。至今已推出8大系列，拥有超20万全球像素粉。</p>
+            <a href="#toys" class="btn-pixel" style="margin-top:16px; display:inline-block;">🏆 成为收藏家</a>
+        </div>
+        <div class="story-pixel-img">
+            🕹️🎮👾<br> 像素工坊基因
+        </div>
+    </section>
+
+    <!-- 用户评价 -->
+    <section id="reviews" class="testimonials">
+        <div class="section-title">🗣️ 玩具探险家 · 真实点评</div>
+        <div class="testimonial-grid">
+            <div class="test-card"><i>⭐⭐⭐⭐⭐</i><p>“像素飞龙太酷了！关节可动，摆在桌上还有怀旧感。游戏积分兑换的限定色绝了！”</p><b>— 玩具猎人K</b></div>
+            <div class="test-card"><i>⭐⭐⭐⭐⭐</i><p>“超级喜欢这个网站！小游戏太有意思，我在等快递的时候一直玩，已经购买掌机套餐。”</p><b>— 小皮卡丘</b></div>
+            <div class="test-card"><i>⭐⭐⭐⭐⭐</i><p>“视频区域的玩具评测很详细，盲盒开出隐藏款，像素风格售后服务超赞~”</p><b>— 怀旧阿星</b></div>
+        </div>
+    </section>
+
+    <!-- CTA 订阅和资讯 -->
+    <div id="subscribe" class="cta-pixel">
+        <h3>📬 订阅「像素电报」</h3>
+        <p>获取最新玩具发售&游戏活动，送10元无门槛券</p>
+        <div class="subscribe-form">
+            <input type="email" id="subEmail" placeholder="你的电子邮箱@ pixel.com">
+            <button class="btn-pixel" id="subBtn">订阅 → 8-bit 通知</button>
+        </div>
+        <div style="margin-top:12px;">🎁 订阅即得“像素徽章”虚拟藏品</div>
+    </div>
+
+    <footer>
+        © 2025 PIXEL TOY BOX | 像素玩具工坊 | 游戏情怀 · 潮流再造 <br>
+        合作: hello@pixtoy.com | 所有玩具均含互动代码彩蛋
+    </footer>
+</div>
+
+<script>
+    // ---------- 游戏逻辑 (像素接物) ----------
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = 600; canvas.height = 360;
+    let score = 0, miss = 0, gameActive = true;
+    let paddleX = (canvas.width - 70) / 2;
+    let leftPress = false, rightPress = false;
+    let toys = [];
+    const TOY_SIZE = 12;
+    let currentSpeed = 2.2;
+    let frameCounter = 0, spawnDelay = 28;
+    let animId;
+
+    function updateUI() {
+        document.getElementById('scoreValue').innerText = score;
+        document.getElementById('missValue').innerText = miss;
+    }
+    function spawnToy() {
+        if (!gameActive) return;
+        let randX = 10 + Math.random() * (canvas.width - TOY_SIZE - 20);
+        toys.push({ x: randX, y: -TOY_SIZE, size: TOY_SIZE });
+    }
+    function updateGame() {
+        if (!gameActive) return;
+        if (leftPress && paddleX > 2) paddleX -= 7;
+        if (rightPress && paddleX < canvas.width - 70 - 2) paddleX += 7;
+        paddleX = Math.min(Math.max(paddleX, 2), canvas.width - 70 - 2);
+        frameCounter++;
+        if (frameCounter >= spawnDelay) { frameCounter = 0; if(toys.length < 24) spawnToy(); }
+        for (let i=0; i<toys.length; i++) {
+            toys[i].y += currentSpeed;
+            // 接住碰撞
+            if (toys[i].y + TOY_SIZE >= canvas.height-14 && toys[i].y+TOY_SIZE <= canvas.height+5 &&
+                toys[i].x+TOY_SIZE > paddleX && toys[i].x < paddleX+70) {
+                score += 10;
+                updateUI();
+                toys.splice(i,1); i--;
+                let extra = Math.floor(score / 180);
+                currentSpeed = Math.min(6.5, 2.2 + extra * 0.65);
+                spawnDelay = Math.max(18, 28 - Math.floor(score/240));
+                continue;
+            }
+            if (toys[i].y + TOY_SIZE >= canvas.height) {
+                miss++; updateUI();
+                toys.splice(i,1); i--;
+                if (miss >= 5) gameActive = false;
+            }
+        }
+    }
+    function draw() {
+        ctx.clearRect(0,0,canvas.width,canvas.height);
+        ctx.fillStyle = "#1c2c12";
+        ctx.fillRect(0,0,canvas.width,canvas.height);
+        for(let i=0;i<canvas.width;i+=30){
+            ctx.beginPath(); ctx.moveTo(i,0); ctx.lineTo(i,canvas.height); ctx.strokeStyle="#42632a"; ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(0,i); ctx.lineTo(canvas.width,i); ctx.stroke();
+        }
+        for(let t of toys){
+            ctx.fillStyle="#f5c542"; ctx.fillRect(t.x,t.y,TOY_SIZE,TOY_SIZE);
+            ctx.fillStyle="#cb7b2a"; ctx.fillRect(t.x+2,t.y+2,TOY_SIZE-4,TOY_SIZE-4);
+            ctx.fillStyle="#000000"; ctx.fillRect(t.x+4,t.y+6,2,2); ctx.fillRect(t.x+8,t.y+6,2,2);
+        }
+        ctx.fillStyle="#51823b"; ctx.fillRect(paddleX,canvas.height-14,70,14);
+        ctx.fillStyle="#f2b355"; ctx.fillRect(paddleX+4,canvas.height-18,62,6);
+        if(!gameActive){
+            ctx.font="bold 16px 'Press Start 2P'"; ctx.fillStyle="#ffbe76"; ctx.fillText("GAME OVER",canvas.width/2-95,canvas.height/2-10);
+            ctx.font="10px monospace"; ctx.fillStyle="#cbdba7"; ctx.fillText("点击重开",canvas.width/2-50,canvas.height/2+20);
+        }
+    }
+    function loop() { updateGame(); draw(); animId = requestAnimationFrame(loop); }
+    window.addEventListener('keydown',(e)=>{ if(e.key==='ArrowLeft'){ leftPress=true; e.preventDefault();} else if(e.key==='ArrowRight'){ rightPress=true; e.preventDefault();} });
+    window.addEventListener('keyup',(e)=>{ if(e.key==='ArrowLeft') leftPress=false; if(e.key==='ArrowRight') rightPress=false; });
+    document.getElementById('resetGameBtn').addEventListener('click',()=>{ gameActive=true; score=0; miss=0; toys=[]; currentSpeed=2.2; spawnDelay=28; frameCounter=0; paddleX=(canvas.width-70)/2; updateUI(); });
+    loop();
+    updateUI();
+
+    // 漂浮像素装饰 动态批量生成
+    const floatArea = document.getElementById('floatArea');
+    function createFloat() {
+        const items = ['🧸', '🎮', '👾', '🐉', '🕹️', '⭐', '🔮', '⚙️', '🎲', '🧩'];
+        let span = document.createElement('div');
+        span.className = 'float-item';
+        span.innerText = items[Math.floor(Math.random() * items.length)];
+        span.style.left = Math.random() * 90 + '%';
+        span.style.fontSize = (18 + Math.random() * 28) + 'px';
+        span.style.animationDuration = (3 + Math.random() * 5) + 's';
+        span.style.opacity = 0.8;
+        floatArea.appendChild(span);
+        setTimeout(() => { if(span && span.remove) span.remove(); }, 4500);
+    }
+    setInterval(createFloat, 1800);
+    createFloat(); createFloat();
+
+    // 产品收集按钮提示（模拟交互）
+    const buyBtns = document.querySelectorAll('.btn-buy');
+    buyBtns.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            const name = btn.getAttribute('data-name') || '玩具';
+            alert(`✨ 已将「${name}」加入像素购物车！✨\n继续探索更多怀旧收藏~`);
+        });
+    });
+    // 订阅功能
+    const subBtn = document.getElementById('subBtn');
+    if(subBtn){
+        subBtn.addEventListener('click',()=>{
+            let email = document.getElementById('subEmail').value.trim();
+            if(email && email.includes('@')) alert(`📧 订阅成功！欢迎加入像素电报俱乐部，优惠券已送达 ${email}`);
+            else alert('🧸 请输入有效的邮箱地址以获得8-bit福利~');
+        });
+    }
+    // 平滑锚点导航
+    document.querySelectorAll('.nav-links a').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const href = this.getAttribute('href');
+            if(href && href.startsWith('#')){
+                e.preventDefault();
+                const target = document.querySelector(href);
+                if(target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+</script>
+</body>
+</html>
